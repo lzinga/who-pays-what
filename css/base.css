@@ -1,0 +1,102 @@
+:root{
+  /* Plan: cool paper-gray page, white chart stage. Orange = income earned, blue = income tax paid, aqua = state and local,
+     violet = net worth. One family (Libre Franklin). Story text on the left, sticky chart on the right; on phones the chart
+     pins to the top and the text scrolls beneath it. */
+  color-scheme: light;
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#151A21; --ink-2:#566170; --line:#E2E6EB; --axis:#C6CCD4; --ring:rgba(21,26,33,.12);
+  --inc:#F47230; --tax:#257DE0; --sl:#00B894; --slate:#8A95A3; --wl:#6F4BD8;
+  --g0:#0B2F63; --g1:#0F4A96; --g2:#1B64BE; --g3:#257DE0; --g4:#519CED; --g5:#84B9F3;
+  --gt0:#FFFFFF; --gt1:#FFFFFF; --gt2:#FFFFFF; --gt3:#FFFFFF; --gt4:#0B0B0B; --gt5:#0B0B0B;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0E1217; --surface:#171C23; --ink:#EEF1F5; --ink-2:#9AA4B1; --line:#262D36; --axis:#3A434E; --ring:rgba(255,255,255,.12);
+    --inc:#E76624; --tax:#338CED; --sl:#00A888; --slate:#7B8794; --wl:#9A82F2;
+    --g0:#CCE3FD; --g1:#9DC8F7; --g2:#6AABF1; --g3:#338CED; --g4:#2370CD; --g5:#1757AC;
+    --gt0:#0B0B0B; --gt1:#0B0B0B; --gt2:#0B0B0B; --gt3:#0B0B0B; --gt4:#FFFFFF; --gt5:#FFFFFF;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0E1217; --surface:#171C23; --ink:#EEF1F5; --ink-2:#9AA4B1; --line:#262D36; --axis:#3A434E; --ring:rgba(255,255,255,.12);
+  --inc:#E76624; --tax:#338CED; --sl:#00A888; --slate:#7B8794; --wl:#9A82F2;
+  --g0:#CCE3FD; --g1:#9DC8F7; --g2:#6AABF1; --g3:#338CED; --g4:#2370CD; --g5:#1757AC;
+  --gt0:#0B0B0B; --gt1:#0B0B0B; --gt2:#0B0B0B; --gt3:#0B0B0B; --gt4:#FFFFFF; --gt5:#FFFFFF;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font)}
+a{color:var(--tax);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--tax);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+/* hero */
+.hero{padding:30px 16px 22px}
+.hero h1{margin:0 0 14px;font-weight:800;font-size:clamp(2rem,6.6vw,3.6rem);line-height:1.04;letter-spacing:-.03em;max-width:17ch;text-wrap:balance}
+.hero p{margin:0;max-width:56ch;color:var(--ink-2);font-size:1.06rem}
+.linkish{all:unset;cursor:pointer;color:var(--tax);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.linkish:focus-visible{outline:2px solid var(--tax);outline-offset:2px}
+
+/* story layout */
+.story{display:block}
+.stage-wrap{position:sticky;top:0;z-index:20;height:62vh;height:62svh;min-height:360px;margin:0 -16px}
+.stage{height:100%;display:flex;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--ring);padding:0 14px}
+.steps{padding-top:6px}
+.step{min-height:40vh;min-height:40svh;padding:22px 0 10px;transition:opacity .4s}
+.step h2{margin:0 0 8px;font-size:1.3rem;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.step p{margin:0;max-width:46ch}
+.step p+p{margin-top:10px}
+.step:not(.on){opacity:.5}
+.step:last-child{min-height:60svh}
+.step .note{font-size:.84rem;color:var(--ink-2)}
+.step .pl{padding:9px 12px;border-left:3px solid var(--tax);background:color-mix(in srgb,var(--tax) 8%,transparent);border-radius:0 8px 8px 0;font-size:.92rem;line-height:1.45}
+.step .pl b{font-weight:800}
+.step .pl:empty{display:none}
+
+/* stage chrome */
+.ticks{display:flex;gap:3px;padding-top:8px}
+.tick{flex:1;height:14px;padding:5px 0;background:none;border:0;cursor:pointer}
+.tick.gap{margin-left:7px}
+.tick i{display:block;position:relative;height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.tick i b{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p,0)*100%);background:var(--axis)}
+.tick.on i b{background:var(--ink)}
+.stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 6px}
+.stage-title{margin:0;min-width:0;font-size:.8rem;line-height:1.25;font-weight:700}
+.income{display:flex;align-items:center;gap:8px;flex:none}
+.income-label{display:none;font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.field{display:flex;align-items:center;width:140px;height:34px;padding:0 5px 0 9px;background:var(--bg);border:1.5px solid var(--axis);border-radius:8px;transition:border-color .25s,background .25s}
+.field:focus-within{border-color:var(--tax);box-shadow:0 0 0 3px color-mix(in srgb,var(--tax) 24%,transparent)}
+.income.set .field{border-color:var(--tax);background:color-mix(in srgb,var(--tax) 7%,var(--bg))}
+.field .cur{margin-right:3px;font-weight:600;color:var(--ink-2)}
+.field input{all:unset;flex:1;min-width:0;font:600 .95rem/1 var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+.field input::placeholder{color:var(--ink-2);font-weight:500;opacity:.85}
+.clr{all:unset;box-sizing:border-box;flex:none;width:22px;height:22px;line-height:21px;text-align:center;border-radius:50%;cursor:pointer;color:var(--ink-2);font-size:1.05rem}
+.clr:hover{background:var(--line);color:var(--ink)}
+.clr:focus-visible{outline:2px solid var(--tax)}
+.clr[hidden]{display:none}
+.income.attn .field{animation:attn 1.6s ease-in-out 2}
+@keyframes attn{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--tax) 30%,transparent);border-color:var(--tax)}}
+.stage-body{position:relative;flex:1;min-height:0}
+.stage-foot{flex:none}
+.stage[data-view="vYou"] .stage-foot{display:none}
+.legend{display:flex;flex-wrap:wrap;gap:3px 14px;padding-top:6px;font-size:.74rem;color:var(--ink-2)}
+.legend span,.legend button{display:inline-flex;align-items:center;gap:6px}
+.legend button{background:none;border:0;padding:1px 2px;cursor:pointer;color:var(--ink-2);border-radius:4px;font-size:inherit}
+.legend button[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.legend i.ring{border-radius:50%;background:none;border:2px solid var(--ink)}
+.readout{margin:5px 0 10px;min-height:2.7em;font-size:.76rem;line-height:1.35;color:var(--ink-2)}
+.readout b{color:var(--ink)}
+
+/* the "try an income" row, shown on the personal steps */
+.try{display:none;align-items:center;gap:12px;padding:8px 2px 0}
+.stage[data-personal="1"] .try{display:flex}
+@media (max-width:899px){.stage[data-personal="1"] .legend{display:none}}
+.try-l{flex:none;min-width:112px;font-size:.74rem;line-height:1.2;color:var(--ink-2)}
+.try-l b{display:block;font-size:.98rem;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.try input[type=range]{flex:1;min-width:0;margin:0;height:28px;accent-color:var(--tax)}

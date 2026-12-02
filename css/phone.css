@@ -1,0 +1,42 @@
+/* ---------- phone pass ---------- */
+@media (max-width:899px){
+  .stage{height:56vh;height:56svh;padding:0 12px}
+  .step,.step:not(.on){min-height:70svh;padding-top:calc(58svh + 4px)}
+  .sc{padding:14px 16px 15px;border-radius:16px}
+  .step h2{font-size:1.18rem;margin-bottom:6px}
+  .step p{font-size:.95rem;line-height:1.5}
+  .step p+p{margin-top:8px}
+  .step .note{font-size:.8rem}
+  .step .pl{font-size:.86rem;padding:8px 10px}
+  .v{justify-content:center}
+  .v>.rows,.v-dots,.v-gap .gap-frame,.sqs,.tc-wrap{flex:1}
+  .stage-top{padding:2px 0 4px}
+  .stage-title{font-size:.84rem}
+  .field{width:132px;height:32px}
+  .field input{font-size:.9rem}
+  .lab b{font-size:.86rem}
+  .lab small{font-size:.7rem}
+  .bar .val{font-size:.8rem}
+  .end{font-size:.84rem}
+  .legend{font-size:.72rem;gap:2px 12px}
+  .readout{font-size:.72rem;margin:4px 0 8px;min-height:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .ticks{padding-top:6px}
+  .chap{font-size:3.4rem;bottom:2vh}
+  .hero h1{font-size:2.35rem}
+  .closing{padding:9vh 12px 3vh}
+  .lens-grid .lens summary{min-height:0;padding:16px 40px 16px 16px}
+  .lens-grid .lens-h{font-size:1rem}
+  .tile{padding:16px}
+}
+@media (max-width:899px){
+  .chap{display:none}
+  .v-brk .lab small{display:none}
+  .v-brk .lab b{font-size:.86rem}
+  .v-topc{gap:8px;padding-top:2px;justify-content:flex-start}
+  .tc-wrap{flex:none;gap:10px}
+  .tc h3{font-size:.84rem;margin:0 0 5px}
+  .tc-rows{gap:5px}
+  .tcr-t{height:17px}
+  .tc-400{font-size:.7rem;line-height:1.35;padding:7px 9px}
+  .v-def .mult,.v-nw .mult{font-size:3.6rem}
+}

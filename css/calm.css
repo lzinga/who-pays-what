@@ -1,0 +1,23 @@
+/* calm mode toggle */
+.calm-toggle{display:inline-flex;align-items:center;gap:12px;margin-top:20px;padding:10px 14px 10px 10px;border-radius:14px;background:color-mix(in srgb,var(--surface) 80%,transparent);box-shadow:0 0 0 1px var(--ring);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.calm-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.ct-sw{flex:none;position:relative;width:42px;height:24px;border-radius:99px;background:var(--axis);transition:background .2s}
+.ct-sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.calm-toggle input:checked+.ct-sw{background:var(--sl)}
+.calm-toggle input:checked+.ct-sw::after{transform:translateX(18px)}
+.calm-toggle input:focus-visible+.ct-sw{outline:2px solid var(--tax);outline-offset:2px}
+.ct-txt{line-height:1.25}
+.ct-txt b{display:block;font-size:.92rem}
+.ct-txt small{font-size:.76rem;color:var(--ink-2)}
+
+/* calm mode: still background, no drifting or floating, quick and plain transitions */
+html.calm .blob,html.calm #pts,html.calm .chap{display:none}
+html.calm .bg{background:var(--bg)}
+html.calm *,html.calm *::before,html.calm *::after{animation-duration:.001s!important;animation-iteration-count:1!important;animation-delay:0s!important}
+html.calm .v{transform:none!important;filter:none!important;transition:opacity .25s,visibility 0s .25s!important}
+html.calm .v.on{transition:opacity .25s!important}
+html.calm .sc,html.calm .step .sc,html.calm .step.on .sc,html.calm .sc:hover{transform:none!important;transition:opacity .2s!important}
+html.calm .bar,html.calm .seg,html.calm .rbar,html.calm .col i,html.calm .nq,html.calm .gap-zoom{transition-duration:.25s!important;transition-delay:0s!important}
+html.calm .dot:hover>i{animation:none}
+html.calm .stage{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--surface)}
+html.calm .scroll-cue i,html.calm .scroll-cue i::after{animation:none}

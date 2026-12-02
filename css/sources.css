@@ -1,0 +1,22 @@
+/* references, sources, chapter labels, indicators */
+sup.srcref{margin-left:3px;font-size:.66rem;line-height:1;vertical-align:super;white-space:nowrap}
+sup.srcref a{display:inline-block;padding:1px 5px;margin-left:2px;border-radius:5px;line-height:1.35;vertical-align:baseline;background:color-mix(in srgb,var(--pc,var(--tax)) 20%,var(--surface));color:var(--ink);font-weight:700;text-decoration:none}
+sup.srcref a:hover{background:color-mix(in srgb,var(--pc,var(--tax)) 30%,var(--surface))}
+.src-key{font-size:.84rem;color:var(--ink-2);max-width:80ch}
+.src-key sup.srcref a{background:var(--line)}
+ol.sources{padding-left:1.6em;font-size:.88rem;max-width:90ch}
+ol.sources li{margin:8px 0;padding:4px 8px;border-radius:8px;scroll-margin:80px}
+ol.sources li.flash{animation:srcflash 1.8s ease}
+@keyframes srcflash{0%,40%{background:color-mix(in srgb,var(--tax) 18%,transparent)}100%{background:transparent}}
+.lean{display:inline-block;margin-left:6px;padding:0 7px;border-radius:99px;font-size:.72rem;font-weight:700;line-height:1.6;border:1.5px solid var(--axis);color:var(--ink-2);white-space:nowrap}
+.lean-left,.lean-admin{border-color:#5B7BD6;color:#3E5DB8}
+.lean-right{border-color:#D0675B;color:#B4483C}
+.lean-gov,.lean-np{border-color:#3E9B7A;color:#2D7D61}
+@media (prefers-color-scheme:dark){.lean-left,.lean-admin{color:#9DB2F0}.lean-right{color:#F0A59C}.lean-gov,.lean-np{color:#7FD3B4}}
+.cp{display:block;margin-top:3px;font-size:.8rem;color:var(--ink-2)}
+.kicker{margin:0 0 4px!important;font-size:.76rem!important;font-weight:700;color:var(--pc,var(--tax))!important;letter-spacing:.01em}
+.indicator{pointer-events:none}
+.indicator button[aria-checked="false"]{opacity:.55}
+#defRange[aria-disabled]{opacity:.9}
+.stage-title.swap{animation:tswap .45s var(--ease)}
+@keyframes tswap{from{opacity:0;transform:translateY(6px)}}

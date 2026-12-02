@@ -1,0 +1,18 @@
+/* out of every dollar: each row is a $1 bill, filled with the cents taxes take */
+.v-half{gap:12px;justify-content:safe center}
+.half-head{flex:none}
+.v-half .mult{font-size:clamp(2.2rem,8vw,3.3rem)}
+.v-half .mult span{font-size:.45em;font-weight:600;color:var(--ink-2);letter-spacing:0}
+.bills{flex:none;display:grid;gap:clamp(6px,1.4vh,12px);max-width:640px;width:100%}
+.bill-row{display:grid;grid-template-columns:96px 1fr 44px;gap:10px;align-items:center;padding:2px 4px;border-radius:6px}
+.bill-row.is-you{background:color-mix(in srgb,var(--sl) 12%,transparent);box-shadow:inset 3px 0 0 var(--ink)}
+.bill-l{font-size:.84rem;font-weight:700;white-space:nowrap}
+.bill-v{text-align:right;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bill{position:relative;height:22px;border-radius:5px;overflow:hidden;
+  background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),color-mix(in srgb,var(--ink) 12%,transparent) calc(10% - 1px) 10%),color-mix(in srgb,var(--sl) 7%,var(--surface));
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sl) 35%,var(--line))}
+.bill i{position:absolute;top:0;bottom:0;left:0;width:0;transition:width .8s var(--ease),left .8s var(--ease)}
+.b-sl{background:var(--sl)}
+.b-fed{background:var(--tax)}
+@media (min-width:900px){.bill-row{grid-template-columns:128px 1fr 52px}.bill{height:30px}.bill-l{font-size:.92rem}.bill-v{font-size:1rem}}
+@container stagebody (max-height:420px){.bill{height:16px}.v-half .mult{font-size:1.9rem}.bills{gap:5px}}

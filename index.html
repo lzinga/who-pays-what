@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Pays What? Same Numbers, Different Stories</title>
+<meta name="description" content="An interactive look at who pays U.S. taxes and who holds the wealth: the same numbers, told several true ways, with sources from left, right and nonpartisan groups.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who Pays What? Same Numbers, Different Stories">
+<meta property="og:description" content="An interactive look at who pays U.S. taxes and who holds the wealth: the same numbers, told several true ways, with sources from left, right and nonpartisan groups.">
+<meta name="twitter:card" content="summary">
+<script>try{var c=localStorage.getItem("calm");if(c==="1"||(c===null&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("calm")}catch(e){}</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/charts.css">
+<link rel="stylesheet" href="css/closing.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/phone.css">
+<link rel="stylesheet" href="css/sources.css">
+<link rel="stylesheet" href="css/states.css">
+<link rel="stylesheet" href="css/fit.css">
+<link rel="stylesheet" href="css/calm.css">
+<link rel="stylesheet" href="css/half.css">
+<script defer src="js/core.js"></script>
+<script defer src="js/views/bars.js"></script>
+<script defer src="js/views/dots.js"></script>
+<script defer src="js/views/scale.js"></script>
+<script defer src="js/views/layers.js"></script>
+<script defer src="js/views/three-ways.js"></script>
+<script defer src="js/views/filing.js"></script>
+<script defer src="js/views/brackets.js"></script>
+<script defer src="js/views/payroll.js"></script>
+<script defer src="js/views/feel.js"></script>
+<script defer src="js/views/gains.js"></script>
+<script defer src="js/views/wealth.js"></script>
+<script defer src="js/views/wealth-gap.js"></script>
+<script defer src="js/views/very-top.js"></script>
+<script defer src="js/views/net-worth.js"></script>
+<script defer src="js/views/you.js"></script>
+<script defer src="js/views/states.js"></script>
+<script defer src="js/views/half.js"></script>
+<script defer src="js/income.js"></script>
+<script defer src="js/story.js"></script>
+<script defer src="js/scroll.js"></script>
+<script defer src="js/effects.js"></script>
+<script defer src="js/sources.js"></script>
+<script defer src="js/ending.js"></script>
+<script defer src="js/main.js"></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path fill="currentColor" d="M5 2h14v20l-2.4-1.6L14.3 22 12 20.4 9.7 22l-2.3-1.6L5 22z"/><path d="M8 7h8M8 11h8M8 15h5" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/></symbol>
+  <symbol id="i-bill" viewBox="0 0 24 24"><rect x="1.5" y="6" width="21" height="12" rx="2" fill="currentColor"/><circle cx="12" cy="12" r="3" fill="#fff" fill-opacity=".55"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2.5 4h3l2.4 10h10l2.6-7H7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="9.5" cy="19" r="2" fill="currentColor"/><circle cx="17" cy="19" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5 1.5 11H5v10h5.2v-6h3.6v6H19V11h3.5z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="6" r="4.2" fill="currentColor"/><path fill="currentColor" d="M3.5 22v-3.5a8.5 8.5 0 0 1 17 0V22z"/></symbol>
+</svg>
+<div class="bg" id="bg" aria-hidden="true"><div class="chap" id="chap"></div><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><div id="pts"></div></div>
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-txt">
+      <h1>Who pays what? Same numbers, different stories.</h1>
+      <p id="heroP">You may have heard that the top 1% paid 38.4% of federal income tax in 2023. That is accurate, and it is one of several true ways to describe the same data. Scroll through income, every kind of tax, the Social Security cap and wealth to see how the picture changes. Type your income into the box on the chart and the page follows you.</p>
+      <label class="calm-toggle"><input type="checkbox" id="calmT" role="switch"><span class="ct-sw" aria-hidden="true"></span><span class="ct-txt"><b>Calm mode</b><small>Less motion: no floating shapes or falling coins</small></span></label>
+    </div>
+    <figure class="hero-art" aria-label="100 coins fall onto this caption: they stand for all federal income tax paid in 2023, colored by who paid them.">
+      <div class="drop-zone" id="dropZone"></div>
+      <figcaption class="jar-key ledge" id="heroKey"></figcaption>
+    </figure>
+  </div>
+  <canvas id="heroCv" class="coin-cv" aria-hidden="true"></canvas>
+</header>
+<div class="scroll-cue" id="scrollCue" aria-hidden="true"><span>Scroll to start</span><i></i></div>
+
+<main class="story" id="story">
+  <div class="stage-wrap" id="stageWrap">
+    <section class="stage" id="stage" data-step="0" data-personal="0" aria-label="Interactive chart">
+      <nav class="ticks" id="ticks" aria-label="Story steps"></nav>
+      <div class="stage-top">
+        <h2 class="stage-title" id="stageTitle">Share of federal income tax paid</h2>
+        <div class="income" id="incomeBox">
+          <label class="income-label" for="inc">Your income</label>
+          <span class="field"><span class="cur" aria-hidden="true">$</span><input id="inc" type="text" inputmode="numeric" autocomplete="off" placeholder="Income" aria-label="Your yearly income before taxes, in dollars"><button type="button" class="clr" id="incClr" aria-label="Clear income" hidden>&times;</button></span>
+          <span class="statepick" id="statePick"><span class="sp-val" id="spVal"><b>State</b><i>Your state</i></span><select id="stSel" aria-label="Your state"></select></span>
+        </div>
+      </div>
+      <div class="stage-body" id="stageBody" role="group" aria-label="Chart">
+
+        <!-- bars: steps 0-2 -->
+        <div class="v v-bars on" id="vBars">
+          <div class="vhead"><span></span><div class="mid" id="barsHead"></div><span class="end" id="barsEnd"></span></div>
+          <div class="rows" id="rowsB" style="--n:6"></div>
+        </div>
+
+        <!-- dots: step 3 (and beside the results at step 13 on wide screens) -->
+        <div class="v v-dots" id="vDots">
+          <div class="dots-wrap">
+            <div class="dots-grid" id="dotsGrid"></div>
+            <div class="pots">
+              <div class="pot"><div class="pot-bar" id="potInc"></div><span>Income share</span></div>
+              <div class="pot"><div class="pot-bar" id="potTax"></div><span>Tax share</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- scale: steps 4-5, driven by scroll -->
+        <div class="v v-scale" id="vScale">
+          <div class="vhead"><span class="lbl" id="scaleLbl"></span><div class="mid" id="scaleHead"></div><span class="end">tax rate</span></div>
+          <div class="rows" id="rowsS" style="--n:6"></div>
+        </div>
+
+        <!-- layers: step 6 -->
+        <div class="v v-layers" id="vLayers">
+          <div class="ctl" role="radiogroup" aria-label="Taxes counted">
+            <button type="button" role="radio" aria-checked="true" data-m="fed">Federal taxes</button>
+            <button type="button" role="radio" aria-checked="false" data-m="all">Federal + state &amp; local</button>
+          </div>
+          <div class="rows" id="rowsL" style="--n:7"></div>
+        </div>
+
+        <!-- definitions: step 7 -->
+        <div class="v v-def" id="vDef">
+          <div>
+            <div class="mult" id="mult">1.9×</div>
+            <div class="mult-sub">the top 1%'s share of tax ÷ its share of income. 1.0× would mean paying exactly its share.</div>
+          </div>
+          <div class="defbars">
+            <div class="defrow"><div class="lab"><b>Share of income</b></div><div class="track"><div class="bar inc" id="defInc" style="width:0"><span class="val"></span></div></div></div>
+            <div class="defrow"><div class="lab"><b>Share of tax</b></div><div class="track"><div class="bar tax" id="defTax" style="width:0"><span class="val"></span></div></div></div>
+          </div>
+          <div class="defctl">
+            <input type="range" id="defRange" min="0" max="2" step="1" value="0" aria-label="Which taxes are counted">
+            <div class="deflabels" id="defLabels"></div>
+          </div>
+        </div>
+
+        <!-- brackets: step 8 -->
+        <div class="v v-brk" id="vBrk">
+          <div class="brk-top">
+            <div class="ctl filing" data-filing role="radiogroup" aria-label="Filing status"></div>
+            <p class="brk-eq" id="brkEq"></p>
+          </div>
+          <div class="rows" id="rowsK" style="--n:7"></div>
+          <div class="brk-sum">
+            <div class="card"><h3>Highest bracket reached</h3><p class="big" id="brkTop"></p><p id="brkTopP"></p></div>
+            <div class="card"><h3>Federal income tax</h3><p class="big" id="brkTax"></p><p id="brkTaxP"></p></div>
+          </div>
+        </div>
+
+        <!-- payroll tax and the Social Security cap: step 9 -->
+        <div class="v v-pay" id="vPay">
+          <div class="pay-head">
+            <div class="pay-big" id="payBig">7.65%</div>
+            <div class="pay-sub" id="paySub"></div>
+          </div>
+          <div class="pay-chart" id="payChart" role="img" aria-label="Line chart: your share of payroll tax as a percent of pay, for pay from $0 to $1 million. It is flat at 7.65% up to $184,500, then falls.">
+            <svg id="paySvg" aria-hidden="true"></svg>
+            <div class="pay-cross" id="payCross"></div>
+            <div class="pay-dot" id="payDot"></div>
+          </div>
+          <div class="cal">
+            <div class="cal-bar"><i id="calFill" style="width:0"></i></div>
+            <div class="cal-m" aria-hidden="true"><span>J</span><span>F</span><span>M</span><span>A</span><span>M</span><span>J</span><span>J</span><span>A</span><span>S</span><span>O</span><span>N</span><span>D</span></div>
+            <p class="cal-txt" id="calTxt"></p>
+          </div>
+        </div>
+
+        <!-- who feels each tax more: step 10 -->
+        <div class="v v-feel" id="vFeel">
+          <div class="ctl feel-ctl" id="feelCtl" role="radiogroup" aria-label="Which tax"></div>
+          <div class="feel-head">
+            <div class="feel-pair" id="feelPair"></div>
+            <span class="feel-verdict" id="feelVerdict"></span>
+          </div>
+          <p class="feel-sub" id="feelSub"></p>
+          <div class="rows" id="rowsF" style="--n:7"></div>
+          <p class="facts feel-facts" id="feelFacts"></p>
+        </div>
+
+        <!-- gains: step 11 -->
+        <div class="v v-gain" id="vGain">
+          <div class="gain-head">
+            <div class="gain-big" id="gainBig"></div>
+            <div class="ctl filing" data-filing role="radiogroup" aria-label="Filing status"></div>
+          </div>
+          <div class="rows" id="rowsG" style="--n:3"></div>
+          <p class="facts" id="gainFacts"></p>
+        </div>
+
+        <!-- wealth: step 11 -->
+        <div class="v v-wealth" id="vWealth">
+          <div class="vhead"><span></span><div class="mid" id="wlHead"></div><span class="end"></span></div>
+          <div class="rows" id="rowsW" style="--n:4"></div>
+        </div>
+
+        <!-- wealth gap per household -->
+        <div class="v v-gap" id="vGap"><div class="gap-frame" id="gapFrame"><div class="gap-zoom" id="gapZoom"></div></div></div>
+
+        <!-- the very top: wealth, tax rates, tax vs wealth -->
+        <div class="v v-topw" id="vTopW"><div class="sqs" id="sqs"></div></div>
+        <div class="v v-topr" id="vTopR">
+          <div class="topr-stat"><div class="mult" id="toprBig">$0</div><div class="mult-sub" id="toprSub"></div></div>
+          <div class="vhead"><span></span><div class="mid"><span style="left:0">Average federal income-tax rate, 2023</span></div><span class="end"></span></div>
+          <div class="rows" id="rowsTR" style="--n:5"></div>
+        </div>
+        <div class="v v-topc" id="vTopC">
+          <div class="tc-wrap">
+            <div class="tc"><h3>Income tax ÷ income</h3><div class="tc-rows" id="tcInc"></div></div>
+            <div class="tc"><h3>Income tax ÷ wealth</h3><div class="tc-rows" id="tcWl"></div></div>
+          </div>
+          <div class="tc-400" id="tc400"></div>
+        </div>
+
+        <!-- typical vs average: step 12 -->
+        <div class="v v-nw" id="vNw">
+          <div>
+            <div class="mult" id="nwMult">5.8×</div>
+            <div class="mult-sub" id="nwSub"></div>
+          </div>
+          <div class="nw-bars">
+            <div class="defrow"><div class="lab"><b>Median</b><small>the middle family</small></div><div class="track"><div class="bar med" id="nwMed" style="width:0"><span class="val"></span></div></div></div>
+            <div class="defrow"><div class="lab"><b>Mean</b><small>total ÷ families</small></div><div class="track"><div class="bar mean" id="nwMean" style="width:0"><span class="val"></span></div></div></div>
+          </div>
+          <div class="nw-chips">
+            <p class="fine chips-lbl">Age of the person who heads the family</p>
+            <div class="chips" id="ageChips" role="group" aria-label="Age group"></div>
+          </div>
+        </div>
+
+        <!-- per dollar: bottom half vs top half -->
+        <div class="v v-half" id="vHalf">
+          <div class="half-head"><div class="mult" id="halfBig"></div><div class="mult-sub" id="halfSub"></div></div>
+          <div class="bills" id="bills"></div>
+        </div>
+
+        <!-- states -->
+        <div class="v v-st" id="vSt">
+          <div class="st-top">
+            <div class="st-ctl"><div class="ctl filing st-filing" data-filing role="radiogroup" aria-label="Filing status"></div></div>
+            <div><div class="mult" id="stBig"></div><div class="mult-sub" id="stSub"></div></div>
+          </div>
+          <div class="st-body" id="stBody"></div>
+        </div>
+
+        <!-- you: step 13 -->
+        <div class="v v-you" id="vYou">
+          <div id="chipsWrap"><p class="fine chips-lbl" id="chipsLbl"></p><div class="chips" id="chips" aria-label="Example incomes"></div></div>
+          <div id="youOut"></div>
+        </div>
+      </div>
+
+      <div class="try" id="try">
+        <label class="try-l" for="trySlider"><span id="tryLbl">Example income</span><b id="tryVal">$75,000</b></label>
+        <input type="range" id="trySlider" min="0" max="1000" step="1" value="0" aria-label="Drag to change your income">
+      </div>
+      <div class="stage-foot">
+        <div class="legend" id="legend"></div>
+        <p class="readout" id="readout"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="steps" id="steps">
+    <article class="step on" data-i="0" data-refs="tf23,irs">
+      <div class="sc">
+      <h2>The stat is real</h2>
+      <p>In 2023 the top 1% of tax returns paid 38.4% of all federal income tax. The bottom half paid 3.3%. Tap a row for details.</p>
+    </div></article>
+    <article class="step" data-i="1" data-refs="tf23">
+      <div class="sc">
+      <h2>Now add what each group earned</h2>
+      <p>The top 1% also earned 20.6% of all income; the bottom half, 12.3%. A group with a big slice of income pays a big slice of almost any tax.</p>
+    </div></article>
+    <article class="step" data-i="2" data-refs="tf23,ntu">
+      <div class="sc">
+      <h2>Divide one by the other</h2>
+      <p>Tax share ÷ income share: about 1.9 for the top 1% and 0.3 for the bottom half. Clearly progressive, but less lopsided than the first chart looked.</p>
+    </div></article>
+    <article class="step" data-i="3" data-refs="tf23">
+      <div class="sc">
+      <h2>Picture 100 tax returns</h2>
+      <p>Each dot is 1 in 100 returns, richest at the top. The top dot earns about a fifth of all income and pays about two fifths of the tax. The bottom 50 earn about an eighth and pay about a thirtieth.</p>
+    </div></article>
+    <article class="step" data-i="4" data-refs="tf23">
+      <div class="sc">
+      <h2>Zoom in on the bottom half</h2>
+      <p>The average bottom-half return reports about $24,000 and pays about $900. At this scale the other bars run off the edge. Keep scrolling to zoom out.</p>
+    </div></article>
+    <article class="step" data-i="5" data-refs="tf23">
+      <div class="sc">
+      <h2>Now zoom out</h2>
+      <p>The average top 1% return reports about $2 million and pays about $538,000: 26 cents per dollar, against 4 cents for the bottom half.</p>
+    </div></article>
+    <article class="step" data-i="6" data-refs="itep24">
+      <div class="sc">
+      <h2>Start with every federal tax</h2>
+      <p>Income tax is only part of the bill. Counting every federal tax (income, payroll, corporate, excise), the lowest fifth pays about 4% of its income and the top 1% about 26%.</p>
+    </div></article>
+    <article class="step" data-i="7" data-refs="itep24">
+      <div class="sc">
+      <h2>Now add state and local taxes</h2>
+      <p>Sales and property taxes hit smaller incomes harder. With every tax counted, the lowest fifth pays about 17% and the top 1% about 35%.</p>
+    </div></article>
+    <article class="step" data-i="8" data-refs="tf23">
+      <div class="sc">
+      <h2>One number, three ways to count it</h2>
+      <p>Tax share ÷ income share again. For federal income tax alone, the top 1% pays about 1.9 times its share. Watch it change as more taxes are added.</p>
+    </div></article>
+    <article class="step" data-i="9" data-refs="cbo">
+      <div class="sc">
+      <h2>Add the other federal taxes</h2>
+      <p>Count every federal tax and it falls to about 1.6: roughly 26% of the taxes on 16% of the income (CBO).</p>
+    </div></article>
+    <article class="step" data-i="10" data-refs="itep24">
+      <div class="sc">
+      <h2>Every tax: about 1.2</h2>
+      <p>Count every tax and it's about 1.2: roughly 24% of the taxes on 20% of the income (ITEP). It's above 1.0 every way you count it; how far above depends on which taxes you include.</p>
+    </div></article>
+    <article class="step" data-i="11" data-refs="irs26,tf26">
+      <div class="sc">
+      <h2>A tax bracket isn't a cliff</h2>
+      <p>Each bracket's rate applies only to the dollars inside it, so a raise taxes just the extra dollars at the higher rate. 2026 rates, after the standard deduction.</p>
+      <p class="pl" data-pl="brk"></p>
+    </div></article>
+    <article class="step" data-i="12" data-refs="ssa,irs751">
+      <div class="sc">
+      <h2>Social Security stops at $184,500</h2>
+      <p>Social Security takes 6.2% of pay, but only on the first $184,500 in 2026. Your employer pays its own matching 6.2%: a required tax, not a perk like a 401(k) match. Medicare (1.45%, also matched) has no cap, plus 0.9% you alone pay above $200,000. So payroll tax takes a smaller share of very high pay.</p>
+      <p class="pl" data-pl="pay"></p>
+    </div></article>
+    <article class="step" data-i="13" data-refs="kip,tfestate,cbppestate">
+      <div class="sc">
+      <h2>Gains are taxed differently</h2>
+      <p>Profit on something held over a year, like stock, is taxed at 0%, 15% or 20%, not at the wage brackets. Unsold gains aren't taxed. Heirs generally inherit assets at their value at death, which erases the gain.</p>
+      <p class="pl" data-pl="gain"></p>
+    </div></article>
+    <article class="step" data-i="14" data-refs="itep24,itepwp,tfwp">
+      <div class="sc">
+      <h2>Who feels each tax more?</h2>
+      <p>Some taxes take a bigger share of smaller incomes. State and local taxes take 13.5% from the lowest fifth and 9.2% from the top 1%, because spending and housing eat more of a smaller income.</p>
+      <p class="pl" data-pl="f_sl"></p>
+    </div></article>
+    <article class="step" data-i="15" data-refs="itepwp,bls">
+      <div class="sc">
+      <h2>Sales taxes lean the same way</h2>
+      <p>They're charged when you spend, so they take more where more income gets spent: 7.0% for the lowest fifth, 1.0% for the top 1%. In 2025 the lowest fifth spent about $37,900 on about $18,100 of reported income (BLS).</p>
+    </div></article>
+    <article class="step" data-i="16" data-refs="tpc,cbpp">
+      <div class="sc">
+      <h2>Payroll tax leans that way too</h2>
+      <p>It starts on the first dollar, and Social Security stops at $184,500: about 6.1% of income for the bottom fifth and 2.1% for the top 1%, counting both halves (2021).</p>
+    </div></article>
+    <article class="step" data-i="17" data-refs="itep24">
+      <div class="sc">
+      <h2>Then the federal taxes flip it</h2>
+      <p>All federal taxes together rise with income: 3.6% for the lowest fifth, 25.5% for the top 1%. Most of the progressivity comes from here.</p>
+      <p class="pl" data-pl="f_fed"></p>
+    </div></article>
+    <article class="step" data-i="18" data-refs="itep24,cbo">
+      <div class="sc">
+      <h2>Every tax together is still progressive</h2>
+      <p>With state and local taxes added, the rate rises from 17.1% to 34.8%. Some taxes lean on lower incomes; the total still rises with income.</p>
+      <p class="pl" data-pl="f_all"></p>
+    </div></article>
+    <article class="step" data-i="h1" data-refs="itep24">
+      <div class="sc">
+      <h2>Out of every dollar</h2>
+      <p>Each bar is $1 of income. State and local taxes take about <b>14¢</b> from the lowest fifth and <b>9¢</b> from the top 1%.</p>
+    </div></article>
+    <article class="step" data-i="h2" data-refs="itep24,cbo">
+      <div class="sc">
+      <h2>Add federal taxes and it flips</h2>
+      <p>Now the lowest fifth pays about <b>17¢</b> of each dollar and the top 1% about <b>35¢</b>. The total rises with income.</p>
+    </div></article>
+    <article class="step" data-i="19" data-refs="fred1,dfa,w247">
+      <div class="sc">
+      <h2>Wealth is a different measure</h2>
+      <p>Income is what you earn in a year. Wealth is what you own minus what you owe. The top 1% by wealth holds about a third of it; the bottom half, about 2%.</p>
+      <p class="note">Hollow bar: share of households. Purple: share of wealth.</p>
+    </div></article>
+    <article class="step" data-i="20" data-refs="tf23,fred1">
+      <div class="sc">
+      <h2>Next to income and income tax</h2>
+      <p>Top 1%: about 21% of income, 38% of income tax and 33% of wealth. Bottom half: 12%, 3% and 2%.</p>
+      <p class="note">The groups are ranked separately, so they overlap but aren't the same people. Income tax doesn't touch wealth itself, only the income it produces and sold gains.</p>
+    </div></article>
+    <article class="step" data-i="gap1" data-refs="fred1,w247">
+      <div class="sc">
+      <h2>Now split it per household</h2>
+      <p>Divide each group's wealth by its households. Call the average bottom-half household's wealth <b>one coin</b>. The next 40% averages about <b>16 coins</b>.</p>
+    </div></article>
+    <article class="step" data-i="gap2" data-refs="w247,cap,scf25cut">
+      <div class="sc">
+      <h2>The next 9%: about 88 coins</h2>
+      <p>Households with roughly $2.7 million to $15 million average about 88 coins.</p>
+    </div></article>
+    <article class="step" data-i="gap3" data-refs="tf23,fred1">
+      <div class="sc">
+      <h2>The top 1%: about 700 coins</h2>
+      <p>The average top-1% household holds about <b>700 times</b> the bottom half's wealth. Income is far less lopsided: about 84 times (IRS, 2023).</p>
+      <p class="note">From Federal Reserve shares. These are averages; a few huge fortunes pull the top up.</p>
+    </div></article>
+    <article class="step" data-i="top1" data-refs="fred01,scf">
+      <div class="sc">
+      <h2>Zoom into the top 0.1%</h2>
+      <p>The top 0.1% alone holds <b>15.0%</b> of household wealth: about <b>3,260 coins</b> per household. The rest of the top 1% averages about 420. Area = coins.</p>
+      <p class="note">Federal Reserve, Q2 2026. Dollar figures are rough estimates.</p>
+    </div></article>
+    <article class="step" data-i="top2" data-refs="irs,walnut,goldstein">
+      <div class="sc">
+      <h2>The income tax at the very top</h2>
+      <p>The top 0.1% (income over $3.1 million) earned <b>10.1%</b> of income and paid <b>19.0%</b> of income tax, a 26.7% rate. Higher up the rate dips, to 23.6% for the top 0.001%, where more income is lower-taxed investment gains.</p>
+    </div></article>
+    <article class="step" data-i="top3" data-refs="cea,tfcea,irs,fred01">
+      <div class="sc">
+      <h2>Measure the same tax against wealth</h2>
+      <p>Against income, the top 0.1% pays about 7 times the bottom half's rate. Against wealth, a year's income tax is a similar sliver for both, about 1.3% to 1.6%. Both are true; there's no federal wealth tax, so neither is a rate anyone is charged.</p>
+      <p class="note">Rough: the tax and wealth groups aren't the same households.</p>
+    </div></article>
+    <article class="step" data-i="21" data-refs="scf">
+      <div class="sc">
+      <h2>The average hides the middle</h2>
+      <p>The typical (median) family had $215,900 in 2025. The average was $1.24 million, 5.8 times higher, pulled up by a few huge fortunes. Pick an age to compare.</p>
+    </div></article>
+    <article class="step" data-i="22">
+      <div class="sc">
+      <h2 id="finH">Where do you land?</h2>
+      <p id="finP">Type your yearly pre-tax income above (your household's, if you file jointly) or tap an example. Your group is marked on every chart.</p>
+      <p class="note">Nothing you type leaves your browser.</p>
+    </div></article>
+    <article class="step" data-i="23" data-refs="itep24">
+      <div class="sc">
+      <h2>What your group pays in all</h2>
+      <p>Every federal, state and local tax as slices of your income. ITEP group averages, not your bill.</p>
+      <p class="pl" data-pl="y_all"></p>
+    </div></article>
+    <article class="step" data-i="st1" data-refs="itepwp,tfwp">
+      <div class="sc">
+      <h2>Your state changes the picture</h2>
+      <p>State and local taxes vary a lot. Pick your state to compare your income group there with the U.S. average.</p>
+      <p class="note">ITEP, 2024 law, 2023 incomes, seniors excluded. Income groups are national, so approximate for your state.</p>
+    </div></article>
+    <article class="step" data-i="st2" data-refs="itepwp,tfwp">
+      <div class="sc">
+      <h2>Every state, your income group</h2>
+      <p>Lowest to highest. States without an income tax tend to be cheapest at the top and priciest at the bottom, since they lean on sales and property taxes. Tap a column to pick a state.</p>
+    </div></article>
+    <article class="step" data-i="24" data-refs="irs26,ssa">
+      <div class="sc">
+      <h2>Your federal taxes</h2>
+      <p>2026 federal income tax bracket by bracket, plus your share of payroll tax. No credits, other deductions or state tax.</p>
+      <p class="pl" data-pl="y_bill"></p>
+    </div></article>
+    <article class="step" data-i="st3" data-refs="tfst">
+      <div class="sc">
+      <h2>Your state income tax</h2>
+      <p>A rough estimate under each state's 2026 brackets, deduction and exemption. Nine states don't tax wages. Leaves out credits, local taxes like New York City's, and phase-outs.</p>
+    </div></article>
+  </div>
+</main>
+
+<section class="closing" id="lenses" aria-labelledby="lensH">
+  <div class="end-in">
+    <h2 id="lensH">Same numbers, different headlines</h2>
+    <p class="end-lede">Every headline below is accurate. Tap one to see what it measures and what it leaves out.</p>
+    <div class="lens-grid" id="lensList"></div>
+  </div>
+</section>
+
+<section class="closing" id="coda" aria-labelledby="codaH">
+  <div class="end-in">
+    <h2 id="codaH">What the numbers settle, and what they don't</h2>
+    <div class="tiles">
+      <article class="tile" style="--pc:var(--tax)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-coin"/></svg><h3>Where the 38% stat is right</h3><p>The federal income tax is steeply progressive. The top 1% pays a larger share of its income than any other group in every source here, however you count.</p></article>
+      <article class="tile" style="--pc:var(--inc)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-receipt"/></svg><h3>Where it misleads</h3><p>A share of the tax mostly mirrors a share of the income, and it covers one tax out of many. Put the two shares side by side and the gap shrinks. Add the other taxes and it shrinks further.</p></article>
+      <article class="tile" style="--pc:var(--sl)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cart"/></svg><h3>Where lower incomes carry more</h3><p>State and local taxes, sales and excise taxes and payroll tax each take a larger share of income from lower incomes than from the top 1% (ITEP; Tax Policy Center). Federal taxes taken together reverse that, so the total is still progressive. A given percent can also be harder to absorb when less is left after necessities.</p></article>
+      <article class="tile" style="--pc:var(--wl)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-house"/></svg><h3>What income charts miss</h3><p>Wealth. These charts rank people by income reported each year, and wealth is a separate measure that is far more concentrated: about a third held by the top 1% and about 2% by the bottom half. Gains that haven't been sold aren't taxed, so some very wealthy people sit lower in the income ranking than their assets would put them. In the 2023 IRS data the top 0.001% paid a lower average income-tax rate (23.6%) than the top 1% (26.3%).</p></article>
+      <article class="tile" style="--pc:var(--inc)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bill"/></svg><h3>Rules worth knowing</h3><p>The Social Security cap, the lower rates on long-term gains and the treatment of gains at death are real features of the tax code. People disagree about whether to keep, change or remove each of them. The page shows how they work, not whether they should.</p></article>
+      <article class="tile" style="--pc:var(--tax)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><h3>Whether it's fair</h3><p>Whether the gap in rates is too small, too large or about right is a question of values. The data gives both sides the same facts to argue from.</p></article>
+    </div>
+    <div class="fine-print">
+      <details><summary>Notes on the data</summary><ul>
+      <li><b>IRS tax returns, 2023.</b> Returns ranked by adjusted gross income, from Tax Foundation's Table 1. Groups like "Next 4%" are the differences between its cumulative groups. Averages are totals divided by returns. Dependent filers are excluded, and taxes paid leave out the refundable part of credits such as the EITC, which would pull the bottom half's net figure lower.</li>
+      <li><b>CBO, 2023.</b> Nonpartisan. Federal taxes only (income, payroll, corporate, excise). Households, with income before transfers and taxes. The report gives whole percents: about 26% of federal taxes on about 16% of income for the top 1%.</li>
+      <li><b>ITEP, 2024 projection.</b> A left-leaning think tank with its own model. It counts all federal, state and local taxes, and counts employer-paid payroll tax and corporate tax in income. Its groups are families, not tax returns, so they don't line up exactly with the IRS groups. Group rates may not add to the total because of rounding.</li>
+      <li><b>Who feels each tax more.</b> State and local rates, and the All federal and Every tax rates, are the ITEP 2024 projection above. Sales and excise rates (7.0%, 4.8% and 1.0%) are from ITEP's <i>Who Pays?</i> 7th edition, which covers non-elderly taxpayers under 2024 law. The payroll rates (6.1%, 5.7% and 2.1%) are Tax Policy Center estimates for 2021 as reported by the Center on Budget and Policy Priorities, and count both the employee's and the employer's half. Those two sources use different groupings and models, so don't compare rows across lenses to the decimal. "About two-thirds of taxpayers pay more payroll tax than income tax" counts both halves; counting only the employee's half it is under half (Tax Policy Center, 2016). The BLS figures are averages for consumer units ranked by income before taxes. Spending above reported income can reflect savings, loans or help that isn't counted as income, so it isn't a measure of hardship by itself.</li>
+      <li><b>2026 rules.</b> Brackets, standard deduction and capital-gains thresholds are from IRS Revenue Procedure 2025-32. The Social Security wage base ($184,500) and rates are from the Social Security Administration and the IRS. The bracket, gains and payroll math covers wages or gains for one filer taking the standard deduction. It leaves out credits, other deductions, state tax, the 3.8% net investment income tax, and the Additional Medicare Tax threshold for couples. Where a couple's pay is split between two workers, each worker's pay is capped separately.</li>
+      <li><b>Wealth.</b> Group shares are the Federal Reserve's Distributional Financial Accounts for Q2 2026 (household net worth). The top 1% figure is from the Fed's series on FRED; the other groups come from a 24/7 Wall St. report of the same release. The net-worth cutoffs ($286,000, $2.7 million, $15 million) are a Center for American Progress projection from the 2022 survey, so treat them as approximate. Median and mean net worth by age are from the Fed's 2025 Survey of Consumer Finances, in 2025 dollars, for families. Income shares use tax returns and wealth shares use households, so the groups overlap but are not the same people.</li>
+      <li><b>The very top.</b> Top 0.1%, 0.01% and 0.001% income and tax figures are from IRS Statistics of Income Publication 1304, Table 4.1 (tax year 2023), as reported by Walnut and Goldstein &amp; Co. The top 0.1% wealth share (15.0%, Q2 2026) is the Fed's series on FRED. Wealth per household is each group's wealth share divided by its share of households, times the 2025 Survey of Consumer Finances mean family net worth, so dollar figures are approximate. "Tax ÷ wealth" divides average income tax per return in an income group by average wealth per household in the matching wealth group; they are different households. The 400-family estimate is OMB and CEA economists' 2021 analysis (2010 to 2018), which counts unsold stock gains as income; Tax Foundation's response cites one estimate of about 23% once corporate taxes are counted.</li>
+      <li><b>Dollars.</b> IRS income figures are 2023 dollars and ITEP's are 2024. Your own tax bill depends on deductions, credits, filing status and where you live; the group averages here aren't a prediction of it.</li>
+    </ul></details>
+      <details><summary>See the numbers as tables</summary>
+      <div class="tbl"><table id="tblIrs"></table></div>
+      <div class="tbl"><table id="tblItep"></table></div>
+      <div class="tbl"><table id="tblOther"></table></div>
+      <div class="tbl"><table id="tblWealth"></table></div>
+      <div class="tbl"><table id="tblAge"></table></div>
+    </details>
+      <details id="srcDetails"><summary>Sources</summary>
+        <p class="src-key">Numbers in the story, like <sup class="srcref"><a>1</a></sup>, point here. Lean labels are approximate: they reflect how each group describes its mission and how it is commonly characterized. Where a source leans one way, a counterpoint or cross-check from another side is listed with it.</p>
+        <ol class="sources" id="srcList"></ol>
+      </details>
+    </div>
+  </div>
+</section>
+</body>
+</html>
