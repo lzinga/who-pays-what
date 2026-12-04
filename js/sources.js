@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- sources, lean labels and reference markers ---------- */
-const LEAN = { gov: 'Government data', np: 'Nonpartisan', left: 'Left-leaning', right: 'Right-leaning', news: 'News outlet', data: 'Data site (reprints official data)', admin: 'Administration (Democratic)' };
+const LEAN = { gov: 'Government data', np: 'Nonpartisan', left: 'Left-leaning', right: 'Right-leaning', news: 'News outlet', data: 'Data site (reprints official data)', admin: 'Administration (Democratic)', acad: 'Academic research' };
 const SRC = [
   ['tf23', 'right', 'https://taxfoundation.org/data/all/federal/who-pays-federal-income-taxes-tax-year-2023/', 'Tax Foundation: Summary of the Latest Federal Income Tax Data, Tax Year 2023', 'The figures are IRS data; the same numbers appear in USAFacts and IRS tables. For a left-leaning reading of the same data, see Inequality.org.', 'ips'],
   ['irs', 'gov', 'https://www.irs.gov/node/105896', 'IRS: Publication 1304 basic tables (Table 4.1)'],
@@ -18,6 +18,8 @@ const SRC = [
   ['irs26', 'gov', 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill', 'IRS: Tax inflation adjustments for tax year 2026'],
   ['tf26', 'right', 'https://taxfoundation.org/data/all/federal/2026-tax-brackets/', 'Tax Foundation: 2026 Tax Brackets', 'The brackets themselves are set by the IRS.', 'irs26'],
   ['tfst', 'right', 'https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/', 'Tax Foundation: State Individual Income Tax Rates and Brackets, 2026', 'The rates and brackets are set in each state\u2019s law; your state revenue department has the official schedule.'],
+  ['cboemtr', 'np', 'https://www.cbo.gov/publication/50923', 'Congressional Budget Office: Effective Marginal Tax Rates for Low- and Moderate-Income Workers in 2016'],
+  ['usc', 'acad', 'https://spotlightonpoverty.org/spotlight-exclusives/benefits-cliffs-can-undermine-workers-efforts-to-get-ahead-researchers-say', 'Matthew Unrath (USC), reported by Spotlight on Poverty: Benefit cliffs and effective marginal tax rates (2026)', 'Uses administrative records; finds most households lose 20% to 30% of extra earnings and that rates near 100% are rare.'],
   ['kip', 'news', 'https://www.kiplinger.com/taxes/irs-updates-capital-gains-tax-thresholds', 'Kiplinger: Capital gains thresholds for 2026'],
   ['ssa', 'gov', 'https://www.ssa.gov/oact/cola/cbb.html', 'Social Security Administration: Contribution and benefit base'],
   ['irs751', 'gov', 'https://www.irs.gov/taxtopics/tc751', 'IRS Topic 751: Social Security and Medicare withholding rates'],

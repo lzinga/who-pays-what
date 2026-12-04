@@ -1,6 +1,6 @@
 'use strict';
 /* ---------- step engine ---------- */
-const ZERO = { vBars: zeroBars, vScale: zeroScale, vLayers: zeroLayers, vDef: zeroDef, vBrk: zeroBrk, vPay: zeroPay, vFeel: zeroFeel, vGain: zeroGain, vWealth: zeroWealth, vGap: zeroGap, vTopW: zeroTop, vTopR: zeroTop, vTopC: zeroTop, vNw: zeroNw, vSt: zeroSt, vHalf: zeroHalf };
+const ZERO = { vBars: zeroBars, vScale: zeroScale, vLayers: zeroLayers, vDef: zeroDef, vBrk: zeroBrk, vPay: zeroPay, vFeel: zeroFeel, vGain: zeroGain, vWealth: zeroWealth, vGap: zeroGap, vTopW: zeroTop, vTopR: zeroTop, vTopC: zeroTop, vNw: zeroNw, vSt: zeroSt, vHalf: zeroHalf, vYard: zeroYard };
 const stepsEls = $$('.step');
 const ticks = $('#ticks');
 const tickEls = stepsEls.map((s, i) => {
@@ -53,6 +53,7 @@ function applyStep(n) {
   if (nv === 'vYou') renderYou(true);
   if (nv === 'vSt') renderStates();
   if (nv === 'vHalf') setHalf(C.mode);
+  if (nv === 'vYard') setYard(C.yard);
   if (nv === 'vNw') updNw();
   if (nv === 'vGap') setGap(C.zoom);
   if (nv === 'vTopW') setTopW();

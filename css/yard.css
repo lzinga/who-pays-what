@@ -1,0 +1,33 @@
+/* who feels it most: one scale per yardstick */
+.v-yard{justify-content:safe center}
+.yards{display:grid;gap:clamp(10px,2.4vh,22px);width:100%;max-width:720px}
+.yard{opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease)}
+.yard.in{opacity:.45;transform:none}
+.yard.cur{opacity:1}
+.yard-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-bottom:26px}
+.yard-h b{font-size:.95rem}
+.yard-h span{font-size:.76rem;color:var(--ink-2)}
+.yard-most{margin-left:auto;font-style:normal;font-size:.74rem;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--inc) 16%,transparent);color:var(--ink)}
+.yard-track{position:relative;height:6px;margin:0 6px 28px;border-radius:99px;background:linear-gradient(90deg,var(--line),color-mix(in srgb,var(--inc) 55%,var(--line)))}
+.yt-less,.yt-more{position:absolute;top:12px;font-size:.66rem;color:var(--ink-2);opacity:.8}
+.yt-less{left:0}.yt-more{right:0}
+.yard-rng{position:absolute;top:-3px;height:12px;border-radius:99px;background:color-mix(in srgb,var(--sl) 30%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--sl) 60%,transparent)}
+.yard-pt{position:absolute;left:var(--x);top:3px}
+.yard-pt>i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.yard-pt.low>i{background:var(--sl)}.yard-pt.mid>i{background:var(--slate)}.yard-pt.top>i{background:var(--tax)}
+.yard-pt.hot>i{width:22px;height:22px;left:-11px;top:-11px;box-shadow:0 0 0 3px color-mix(in srgb,var(--inc) 60%,transparent)}
+.yard-pt>span{position:absolute;white-space:nowrap;font-size:.74rem;transform:translateX(-50%);line-height:1.1}
+.yard-pt.l0>span{bottom:12px}.yard-pt.l1>span{top:12px}
+.yard-pt>span b{font-variant-numeric:tabular-nums}
+.yard-pt>span small{color:var(--ink-2)}
+.yard-pt[style*="--x:9"]>span,.yard-pt[style*="--x:1"]>span{}
+.yard.in .yard-pt{transition:left .8s var(--ease)}
+@media (max-width:899px){.yard-h{margin-bottom:22px}.yard-pt>span{font-size:.68rem}.yard-most{margin-left:0}}
+@container stagebody (max-height:420px){.yard-h span{display:none}.yards{gap:6px}.yard-h{margin-bottom:18px}.yard-track{margin-bottom:20px}}
+.yard-pt.al>span{transform:translateX(calc(-100% + 6px))}
+.yard-pt.ar>span{transform:translateX(-6px)}
+.yard-pt>span{max-width:none}
+/* keep labels above the track clear of the header badge */
+.yard-h{margin-bottom:36px}
+@media (max-width:899px){.yard-h{margin-bottom:32px}}
+@container stagebody (max-height:420px){.yard-h{margin-bottom:28px}}

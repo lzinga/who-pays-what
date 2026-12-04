@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="css/fit.css">
 <link rel="stylesheet" href="css/calm.css">
 <link rel="stylesheet" href="css/half.css">
+<link rel="stylesheet" href="css/yard.css">
 <script defer src="js/core.js"></script>
 <script defer src="js/views/bars.js"></script>
 <script defer src="js/views/dots.js"></script>
@@ -43,6 +44,7 @@
 <script defer src="js/views/you.js"></script>
 <script defer src="js/views/states.js"></script>
 <script defer src="js/views/half.js"></script>
+<script defer src="js/views/yard.js"></script>
 <script defer src="js/income.js"></script>
 <script defer src="js/story.js"></script>
 <script defer src="js/scroll.js"></script>
@@ -239,6 +241,9 @@
           <div class="bills" id="bills"></div>
         </div>
 
+        <!-- who feels it most: one row per yardstick -->
+        <div class="v v-yard" id="vYard"><div class="yards" id="yards"></div></div>
+
         <!-- states -->
         <div class="v v-st" id="vSt">
           <div class="st-top">
@@ -378,6 +383,27 @@
       <h2>Add federal taxes and it flips</h2>
       <p>Now the lowest fifth pays about <b>17¢</b> of each dollar and the top 1% about <b>35¢</b>. The total rises with income.</p>
     </div></article>
+    <article class="step" data-i="y1" data-refs="tf23,irs">
+      <div class="sc">
+      <h2>Who feels it most? Pick a yardstick</h2>
+      <p>By <b>dollars paid</b>, it's the top 1%: about $538,000 a year in federal income tax per return, against about $900 for a bottom-half return.</p>
+    </div></article>
+    <article class="step" data-i="y2" data-refs="itep24,cbo">
+      <div class="sc">
+      <h2>By share of income: the top 1%</h2>
+      <p>Counting every tax, the top 1% pays about <b>35%</b> of its income and the lowest fifth about <b>17%</b>.</p>
+    </div></article>
+    <article class="step" data-i="y3" data-refs="itepwp,tfwp">
+      <div class="sc">
+      <h2>By state and local taxes: the lowest fifth</h2>
+      <p>They take <b>13.5%</b> of the lowest fifth's income and <b>9.2%</b> of the top 1%'s.</p>
+    </div></article>
+    <article class="step" data-i="y4" data-refs="cboemtr,usc,irs26,ssa">
+      <div class="sc">
+      <h2>By what a raise is worth: it depends</h2>
+      <p>Earn $1 more and some goes to tax. A top earner loses about <b>39¢</b> of it. Low-income workers lose about <b>31¢</b> on average, because benefits like food aid and tax credits shrink as pay rises, and some lose <b>60¢ or more</b>.</p>
+      <p class="note">CBO's 2016 estimate is the latest by income; a 2026 USC study finds most households lose 20¢ to 30¢. Middle and top use 2026 federal rules for wages.</p>
+    </div></article>
     <article class="step" data-i="19" data-refs="fred1,dfa,w247">
       <div class="sc">
       <h2>Wealth is a different measure</h2>
@@ -465,14 +491,6 @@
   </div>
 </main>
 
-<section class="closing" id="lenses" aria-labelledby="lensH">
-  <div class="end-in">
-    <h2 id="lensH">Same numbers, different headlines</h2>
-    <p class="end-lede">Every headline below is accurate. Tap one to see what it measures and what it leaves out.</p>
-    <div class="lens-grid" id="lensList"></div>
-  </div>
-</section>
-
 <section class="closing" id="coda" aria-labelledby="codaH">
   <div class="end-in">
     <h2 id="codaH">What the numbers settle, and what they don't</h2>
@@ -484,6 +502,24 @@
       <article class="tile" style="--pc:var(--inc)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bill"/></svg><h3>Rules worth knowing</h3><p>The Social Security cap, the lower rates on long-term gains and the treatment of gains at death are real features of the tax code. People disagree about whether to keep, change or remove each of them. The page shows how they work, not whether they should.</p></article>
       <article class="tile" style="--pc:var(--tax)"><svg class="tile-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-person"/></svg><h3>Whether it's fair</h3><p>Whether the gap in rates is too small, too large or about right is a question of values. The data gives both sides the same facts to argue from.</p></article>
     </div>
+    <div class="takeaway">
+      <h3>The takeaway</h3>
+      <p class="tk-lede">"The rich pay most of the taxes" and "the system leans on lower incomes" are both true. They measure different things. Counting every tax, the system is progressive on income, about 17¢ of each dollar for the lowest fifth and 35¢ for the top 1%. Wealth is far more concentrated than income, and taxes mostly reach income, not wealth.</p>
+      <p class="tk-q-lede">The numbers can't settle what's fair. These questions are where people genuinely disagree:</p>
+      <ul class="tk-qs">
+        <li>Is a 35¢ versus 17¢ gap too small, too large or about right?</li>
+        <li>Should taxes fall mostly on what people earn, what they own or what they spend?</li>
+        <li>Should gains be taxed before an asset is sold, or does that create bigger problems?</li>
+        <li>Should everyone pay something toward the system, or should those with the least pay little or nothing?</li>
+        <li>When a raise shrinks someone's benefits, is that a fair trade-off or a trap worth fixing, even at a cost?</li>
+        <li>How much should what taxes pay for, which this page doesn't measure, shape how we judge who pays?</li>
+      </ul>
+    </div>
+    <div class="headlines" id="lenses" aria-labelledby="lensH">
+    <h3 id="lensH" class="hl-h">Same numbers, different headlines</h3>
+    <p class="end-lede">Every headline below is accurate. Tap one to see what it measures and what it leaves out.</p>
+    <div class="lens-grid" id="lensList"></div>
+      </div>
     <div class="report">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
       <div><h3>Spot a mistake?</h3><p>Every number here should hold up. If you find an error, a broken chart or a source that doesn't say what the page claims, please <a href="https://github.com/lzinga/who-pays-what/issues/new">open an issue on GitHub</a>. The code is public at <a href="https://github.com/lzinga/who-pays-what">github.com/lzinga/who-pays-what</a>.</p></div>

@@ -66,3 +66,12 @@
   .v-feel .rows.few{flex:1;max-height:260px;grid-template-rows:repeat(var(--n),1fr)}
   .v-feel .rows.few .seg.fb{height:24px;top:calc(50% - 12px)}
 }
+
+/* net worth and "three ways": spread the pieces over the panel and grow the bars, instead of one small block in the middle */
+.v-nw,.v-def{justify-content:space-evenly}
+.v-nw .mult,.v-def .mult{font-size:clamp(3rem,9vh,5.4rem)}
+.nw-bars{gap:clamp(10px,3vh,26px)}
+.nw-bars .track,.v-def .defrow .track{height:clamp(30px,9vh,80px)}
+.nw-bars .bar,.v-def .defrow .bar{height:100%;top:0}
+.nw-bars .lab b{font-size:1rem}
+@container stagebody (max-height:420px){.v-nw .mult,.v-def .mult{font-size:2.6rem}.nw-bars .track,.v-def .defrow .track{height:24px}}

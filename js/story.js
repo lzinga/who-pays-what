@@ -35,6 +35,10 @@ const RO = {
   strank: 'Each column is a state, lowest to highest, for your income group. ITEP, Who Pays? 7th edition. Tap a column.',
   stinc: 'Rough estimate: wages only, standard deduction and personal exemption, 2026 rules (Tax Foundation table). No credits or local income taxes. Tap a column.',
   half: 'Each bar is $1 of income; tick marks every 10¢. ITEP 2024, families. Tap a row.',
+  yard1: 'Average federal income tax per return. IRS via Tax Foundation, 2023. Middle = 50th to 75th percentile. Log scale.',
+  yard2: 'Every federal, state and local tax as a share of income. ITEP, 2024.',
+  yard3: 'State and local taxes as a share of income. ITEP, Who Pays? 7th edition.',
+  yard4: 'Cents of an extra $1 of pay lost to taxes and smaller benefits (effective marginal tax rate). Low-income: CBO 2016 average for low- and moderate-income workers; shaded range shows typical spread. Middle: $75,000 single, 22% + 7.65%. Top: 37% + 1.45% + 0.9% Medicare, 2026.',
   nw: 'Federal Reserve Survey of Consumer Finances, 2025, in 2025 dollars. Median = the middle family. Mean = total wealth ÷ families.',
   you: 'Your group is marked on the earlier charts, and your dot is ringed in the 100.'
 };
@@ -62,6 +66,10 @@ const STEPS = [
   { k:'f_all', v:'vFeel',   lens:4, t:FEELT, part:3, personal:1 },
   { k:'h_sl', v:'vHalf', mode:'sl', t:'Out of every dollar earned', part:3, ro:RO.half },
   { k:'h_all', v:'vHalf', mode:'all', t:'Out of every dollar earned', part:3, ro:RO.half },
+  { k:'y1', v:'vYard', yard:0, t:'Who feels it most?', part:3, ro:RO.yard1 },
+  { k:'y2', v:'vYard', yard:1, t:'Who feels it most?', part:3, ro:RO.yard2 },
+  { k:'y3', v:'vYard', yard:2, t:'Who feels it most?', part:3, ro:RO.yard3 },
+  { k:'y4', v:'vYard', yard:3, t:'Who feels it most?', part:3, ro:RO.yard4 },
   { k:'w_who', v:'vWealth', mode:'who', t:'Share of households and share of wealth', part:4, ro:RO.w_who },
   { k:'w_cmp', v:'vWealth', mode:'cmp', t:'Income, income tax and wealth', part:4, ro:RO.wealth },
   { k:'gap1', v:'vGap', zoom:0, t:'Wealth per household, in coins', part:4, ro:RO.gap },
@@ -101,6 +109,7 @@ function refreshReadout() {
     const w = state.wpin != null ? state.wpin : state.whl;
     return setReadout(w != null ? wealthText(w, C.mode) : C.ro);
   }
+  if (v === 'vYard') return setReadout(C.ro);
   if (v === 'vHalf') { const gi = state.ipin != null ? state.ipin : state.ihl; return setReadout(gi != null ? itepText(ITEP[gi]) : C.ro); }
   if (v === 'vSt') return setReadout(C.ro);
   if (v === 'vBrk' || v === 'vPay' || v === 'vGain' || v === 'vNw' || v === 'vYou') return setReadout(v === 'vYou' && !state.you ? 'Enter an income above to mark your group and your dot.' : C.ro);
@@ -183,6 +192,7 @@ function setLegend(s) {
   else if (v === 'vTopR') legendEl.innerHTML = sw('--tax', 'Income tax as a share of income');
   else if (v === 'vTopC') legendEl.innerHTML = sw('--tax', 'Measured against income') + sw('--wl', 'Measured against wealth');
   else if (v === 'vNw') legendEl.innerHTML = sw('--wl', 'Median') + '<span><i style="background:color-mix(in srgb,var(--wl) 32%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--wl)"></i>Mean</span>';
+  else if (v === 'vYard') legendEl.innerHTML = sw('--sl', 'Lower incomes') + sw('--slate', 'Middle') + sw('--tax', 'Top 1%');
   else if (v === 'vHalf') legendEl.innerHTML = sw('--sl', 'State and local') + (C.mode === 'all' ? sw('--tax', 'Federal') : '') + '<span><i style="background:var(--line)"></i>Kept</span>';
   else if (v === 'vSt') legendEl.innerHTML = C.mode === 'mine' ? sw('--sl', 'Your state') + sw('--slate', 'U.S. average') + '<span><i class="ring"></i>Your group</span>'
     : sw(C.mode === 'inc' ? '--tax' : '--sl', 'Each state') + '<span><i class="ring"></i>Your state</span>';
