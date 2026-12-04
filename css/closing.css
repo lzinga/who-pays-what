@@ -95,3 +95,9 @@ th{font-weight:700;color:var(--ink-2)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important;animation:none!important}
 }
+
+.report{display:flex;gap:14px;align-items:flex-start;margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
+.report svg{flex:none;width:30px;height:30px;margin-top:2px}
+.report h3{margin:0 0 4px;font-size:1.05rem;font-weight:800}
+.report p{margin:0;font-size:.92rem;line-height:1.5;color:var(--ink-2)}
+.report a{color:var(--tax);font-weight:600}
